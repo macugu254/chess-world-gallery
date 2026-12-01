@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess World Gallery</title>
+<meta name="description" content="Chess moments from clubs around the world. Every photo has a question on its back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F6A82'/%3E%3Cpath d='M0 0h16v16H0zM16 16h16v16H16z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+  <div class="account" id="account" hidden>
+    <span id="account-name"></span>
+    <button class="link-btn quiet" id="sign-out" type="button">Sign out</button>
+  </div>
+
+  <header class="top">
+    <div>
+      <p class="eyebrow">Club gallery</p>
+      <h1>Chess World Gallery</h1>
+      <p class="lede">Chess moments from clubs around the world. Every photo has a question on its back. Read what players have written, then add your own answer.</p>
+    </div>
+    <div class="header-actions">
+      <a class="btn ghost" href="https://chessvill-x.onrender.com/" target="_blank" rel="noopener" title="chessVill: chess for the mind's eye">
+        Play chessVill
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <button class="btn" id="add-btn" type="button" hidden>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        Add a photo
+      </button>
+    </div>
+  </header>
+
+  <details class="rules" id="rules">
+    <summary>
+      <span>Gallery Rules</span>
+      <span class="rules-sub">10 rules for photos and notes</span>
+    </summary>
+    <div class="rules-body">
+      <section>
+        <h3>People in the photos</h3>
+        <ol start="1">
+          <li><strong>Ask before you post.</strong> Everyone clearly shown should be happy for the photo to go up. If someone asks for their photo to come down, it comes down.</li>
+          <li><strong>Protect young players.</strong> Photos of anyone under 18 need a parent's or guardian's OK. No full names, schools or other identifying details in captions.</li>
+          <li><strong>Keep personal details out.</strong> No phone numbers, home addresses, ID cards or private information, including name tags or signs in the background.</li>
+        </ol>
+      </section>
+      <section>
+        <h3>What gets posted</h3>
+        <ol start="4">
+          <li><strong>Chess only.</strong> Games, tournaments, club nights, chess art, puzzles, sets and boards.</li>
+          <li><strong>Post your own photos, or ones you have permission to share.</strong> Credit the artist or photographer in the caption.</li>
+          <li><strong>Keep it respectful.</strong> Nothing offensive, mocking or embarrassing, including about rival clubs or opponents. Friendly rivalry is fine.</li>
+          <li><strong>No ads or spam.</strong> No selling, promotions or repeat uploads of the same photo.</li>
+          <li><strong>Clear photos, honest captions.</strong> Avoid very blurry shots, and say what or where the photo is when you can.</li>
+        </ol>
+      </section>
+      <section>
+        <h3>Notes on the back</h3>
+        <ol start="9">
+          <li><strong>Be kind and stay on topic.</strong> Answer the heading on the back. No insults, personal attacks or private information.</li>
+        </ol>
+      </section>
+      <section>
+        <h3>If a rule is broken</h3>
+        <ol start="10">
+          <li><strong>The photo or note is removed.</strong> Gallery admins can take down anything that breaks these rules.</li>
+        </ol>
+      </section>
+    </div>
+  </details>
+
+  <form class="upload" id="upload" hidden>
+    <div class="preview" id="up-preview">No photo chosen</div>
+    <div class="fields">
+      <div>
+        <button class="btn ghost" type="button" id="up-choose">Choose a photo</button>
+        <input type="file" id="up-file" accept="image/png,image/jpeg,image/webp,image/gif,image/heic" hidden>
+      </div>
+      <div class="field">
+        <label for="up-caption">Caption (optional)</label>
+        <input type="text" id="up-caption" maxlength="80" placeholder="Friday night blitz, round three">
+      </div>
+      <fieldset class="choice">
+        <legend>Heading on the back</legend>
+        <label><input type="radio" name="up-prompt" id="up-prompt-younger" value="younger" checked> Tell Your Younger Self Something</label>
+        <label><input type="radio" name="up-prompt" id="up-prompt-older" value="older"> Tell Your Older Self Something</label>
+        <label><input type="radio" name="up-prompt" id="up-prompt-custom" value="custom"> Write your own</label>
+        <input type="text" id="up-heading" maxlength="60" placeholder="What Would You Tell Your Opponent?" aria-label="Your own heading" hidden>
+      </fieldset>
+      <div class="agree">
+        <input type="checkbox" id="up-agree">
+        <label for="up-agree">I've read the <button type="button" class="link-btn inline" id="up-rules-link">Gallery Rules</button>, and this photo follows them.</label>
+      </div>
+      <p class="err" id="up-err" role="alert" hidden></p>
+      <div class="actions">
+        <button class="btn" type="submit" id="up-submit" disabled>Add to gallery</button>
+        <button class="btn ghost" type="button" id="up-cancel">Cancel</button>
+      </div>
+    </div>
+  </form>
+
+  <p class="hint">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 0 1 9.6-3.7M13.5 8a5.5 5.5 0 0 1-9.6 3.7M12.3 1.8v2.7H9.6M3.7 14.2v-2.7h2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    Tap a photo to turn it over.
+  </p>
+  <p class="status" id="status" role="status">Loading photos…</p>
+  <section class="grid" id="grid" aria-label="Photos"></section>
+  <div class="empty" id="empty" hidden><strong>No photos yet</strong>Sign in and add the first photo with the button above.</div>
+  <div class="more" id="more-wrap" hidden><button class="btn ghost" id="more" type="button">Show more photos</button></div>
+  <datalist id="club-list"></datalist>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
