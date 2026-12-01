@@ -6,5 +6,5 @@
 // not this key, decide who can do what.
 // NEVER put the "secret" or "service_role" key here.
 // =====================================================================
-export const SUPABASE_URL = "https://YOUR-PROJECT-ID.supabase.co";
-export const SUPABASE_ANON_KEY = "YOUR-PUBLISHABLE-KEY";
+export const SUPABASE_URL = "https://bgxpaamytsnpunjatvvy.supabase.co/rest/v1/";
+export const SUPABASE_ANON_KEY = "sb_publishable_uf8-RAOuwoKfckTjxOMoqw_3FRUDULF";
