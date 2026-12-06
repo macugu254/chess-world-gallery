@@ -203,3 +203,4 @@ header.top { padding-top: 32px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .site-footer a { color: var(--accent); font-weight: 600; }
 .tagline { margin: 10px 0 0; font-family: var(--f-display); font-style: italic; font-size: clamp(20px, 3vw, 26px); line-height: 1.2; color: var(--accent); }
+.notes .text { text-transform: capitalize; }
