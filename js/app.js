@@ -9,7 +9,8 @@ const PROMPTS = {
   younger: { heading: "Tell Your Younger Self Something", placeholder: "Dear younger me…" },
   older: { heading: "Tell Your Older Self Something", placeholder: "Dear future me…" },
 };
-const MAX_NOTE = 8;
+const MAX_NOTE = 280;
+const MAX_NOTES_PER_PHOTO = 8;
 const PAGE = 24;
 const FILES = "abcdefgh";
 
