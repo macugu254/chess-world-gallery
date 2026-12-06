@@ -204,3 +204,4 @@ header.top { padding-top: 32px; }
 .site-footer a { color: var(--accent); font-weight: 600; }
 .tagline { margin: 10px 0 0; font-family: var(--f-display); font-style: italic; font-size: clamp(20px, 3vw, 26px); line-height: 1.2; color: var(--accent); }
 .notes .text { text-transform: capitalize; }
+.full-note { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; color: var(--muted); }
