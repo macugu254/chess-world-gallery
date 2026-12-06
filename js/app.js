@@ -229,7 +229,10 @@ function updateCard(r) {
 function updateFlipLabel(r) {
   const n = r.notesLoaded ? r.list.length : r.p.noteCount;
   r.flipBtn.textContent = n ? (n === 1 ? "Read 1 note" : `Read ${n} notes`) : "Write on the back";
-}
+  const full = n >= MAX_NOTES_PER_PHOTO;
+  r.form.hidden = !user || full;
+  r.signin.hidden = !!user;
+  r.fullNote.hidden = !(user && full);}
 
 async function loadNotes(r) {
   r.notes.textContent = "";
