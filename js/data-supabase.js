@@ -37,7 +37,9 @@ export function init({ url, anonKey }) {
   if (!url || !anonKey || url.includes("YOUR-") || anonKey.includes("YOUR-")) throw fail("not_configured");
   // Refuse a secret key: it would give every visitor full control of the database.
   if (anonKey.startsWith("sb_secret_") || /service_role/.test(atobSafe(anonKey.split(".")[1]))) throw fail("secret_key");
-  sb = createClient(url, anonKey, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "pkce" } });
+  // Keep only the address itself, in case "/rest/v1/" or a trailing slash was copied along with it.
+  try { url = new URL(url).origin; } catch { throw fail("not_configured"); }
+  sb = createClient(url, anonKey, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "pkce" } });;
 }
 
 async function loadUser(session) {
