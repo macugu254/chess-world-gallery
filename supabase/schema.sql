@@ -84,6 +84,29 @@ create table if not exists public.notes (
 );
 create index if not exists notes_photo_idx on public.notes (photo_id, created_at);
 
+-- At most 8 notes per photo (change the 8 below and run this file again to adjust)
+create or replace function public.enforce_notes_per_photo()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n int;
+begin
+  perform 1 from public.photos where id = new.photo_id for update; -- one writer at a time per photo
+  select count(*) into n from public.notes where photo_id = new.photo_id;
+  if n >= 8 then
+    raise exception 'photo_note_limit' using hint = 'This photo already has 8 notes.';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists notes_per_photo_limit on public.notes;
+create trigger notes_per_photo_limit before insert on public.notes
+  for each row execute function public.enforce_notes_per_photo();
+
 -- Keep each photo's note count up to date (shown as "Read 3 notes")
 create or replace function public.update_note_count()
 returns trigger
