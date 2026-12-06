@@ -110,6 +110,7 @@ function makeCard(p) {
             <button class="btn" type="submit" disabled>Add note</button>
           </div>
         </form>
+        <p class="full-note" hidden>The back of this photo is full (8 notes). Try another photo.</p>
         <div class="signin-note" hidden>
           <span>Sign in to add a note.</span>
           <button class="btn sign-in-btn" type="button">Sign in with Google</button>
@@ -124,7 +125,7 @@ function makeCard(p) {
     full: q(".full-link"), flipBtn: q(".flip-btn"), removeBtn: q(".remove-btn"),
     front: q(".front"), back: q(".back"), turnBtn: q(".turn-btn"), h2: q("h2"), notes: q(".notes"),
     form: q(".note-form"), club: q(".club-input"), ta: q("textarea"), count: q(".count"), submit: q(".note-form .btn"),
-    signin: q(".signin-note"),
+   signin: q(".signin-note"), fullNote: q(".full-note"),
   };
   r.h2.id = "h-" + p.id;
   r.back.setAttribute("aria-labelledby", r.h2.id);
