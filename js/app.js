@@ -33,6 +33,7 @@ const MESSAGES = {
   not_found: "That photo is no longer in the gallery.",
   daily_photo_limit: "You've reached today's limit of 20 photos. Try again tomorrow.",
   daily_note_limit: "You've reached today's limit of 100 notes. Try again tomorrow.",
+  photo_note_limit: "This photo already has 8 notes, so its back is full.",
   too_large: "That photo is too large. Choose a smaller one.",
   unsupported_type: "That file type isn't supported. Choose a JPG, PNG or WebP photo.",
   network: "Couldn't reach the gallery. Check your connection and try again.",
