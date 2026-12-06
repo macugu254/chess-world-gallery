@@ -19,7 +19,7 @@ function fail(code, cause) {
 }
 function codeFrom(error) {
   const msg = `${error?.message || ""} ${error?.hint || ""}`;
-  for (const c of ["wrong_password", "not_allowed", "not_found", "not_signed_in", "daily_photo_limit", "daily_note_limit"]) {
+  for (const c of ["wrong_password", "not_allowed", "not_found", "not_signed_in", "daily_photo_limit", "daily_note_limit", "photo_note_limit"]) {
     if (msg.includes(c)) return c;
   }
   if (/payload too large|exceeded the maximum allowed size/i.test(msg)) return "too_large";
