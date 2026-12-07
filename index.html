@@ -10,9 +10,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/intro.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F6A82'/%3E%3Cpath d='M0 0h16v16H0zM16 16h16v16H16z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
 </head>
 <body>
+  <div class="intro" id="intro" role="dialog" aria-label="Welcome to C.W.G">
+  <button class="skip" id="intro-skip" type="button">Skip</button>
+  <div class="stage">
+    <div class="lift">
+      <div class="card">
+        <div class="face front"><img alt="Chess World Gallery logo" src="images/logo.png"></div>
+        <div class="face back">
+          <span class="sq">a1</span>
+          <div class="rule"></div>
+          <div class="note">
+            <div class="hand"><span class="write">Welcome to <b>C.W.G</b> !</span></div>
+            <div class="sig"><span class="write">— the Chess World Gallery</span></div>
+          </div>
+          <div class="foot">Chess World Gallery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/intro.js"></script>
 <div class="wrap">
   <div class="account" id="account" hidden>
     <span id="account-name"></span>
