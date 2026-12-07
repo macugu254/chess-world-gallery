@@ -1,11 +1,10 @@
 (() => {
   const intro = document.getElementById("intro");
   if (!intro) return;
-  // Plays once per visit. Add ?intro=1 to the address to see it again.
-  let seen = false;
-  try { seen = sessionStorage.getItem("cwg-intro") === "1"; } catch {}
-  if (seen && !/[?&]intro\b/.test(location.search)) { intro.remove(); return; }
-  try { sessionStorage.setItem("cwg-intro", "1"); } catch {}
+
+  // Plays on every open and reload. The one exception is coming back from
+  // Google sign-in (the address then contains ?code=), so people go straight to the gallery.
+  if (/[?&]code=/.test(location.search)) { intro.remove(); return; }
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let timer = setTimeout(finish, reduced ? 3000 : 6800);
