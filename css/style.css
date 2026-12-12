@@ -212,3 +212,4 @@ header.top { padding-top: 32px; }
 .like-btn.pop svg { animation: likePop .35s cubic-bezier(.2,.9,.3,1.6); }
 @keyframes likePop { 0% { transform: scale(1); } 45% { transform: scale(1.5); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .like-btn.pop svg { animation: none; } }
+.like-btn:hover, .like-btn.has-likes { color: #e0245e; }
