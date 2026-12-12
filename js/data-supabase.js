@@ -19,7 +19,7 @@ function fail(code, cause) {
 }
 function codeFrom(error) {
   const msg = `${error?.message || ""} ${error?.hint || ""}`;
-  for (const c of ["wrong_password", "not_allowed", "not_found", "not_signed_in", "daily_photo_limit", "daily_note_limit", "photo_note_limit"]) {
+  for (const c of ["wrong_password", "not_allowed", "not_found", "not_signed_in", "daily_photo_limit", "daily_note_limit", "photo_note_limit," "daily_like_limit"]) {
     if (msg.includes(c)) return c;
   }
   if (/payload too large|exceeded the maximum allowed size/i.test(msg)) return "too_large";
@@ -141,13 +141,14 @@ function toNote(row) {
     authorName: row.profiles?.display_name || "A member",
     club: row.club,
     text: row.body,
+    likes: row.likes ?? 0,
     createdAt: row.created_at,
   };
 }
 
 export async function listNotes(photoId) {
   const { data, error } = await sb.from("notes")
-    .select("id, user_id, club, body, created_at, profiles(display_name)")
+    .select("id, user_id, club, body, likes, created_at, profiles(display_name)")
     .eq("photo_id", photoId).order("created_at", { ascending: true }).limit(500);
   if (error) throw fail(codeFrom(error), error);
   return (data || []).map(toNote);
@@ -157,7 +158,7 @@ export async function addNote(photoId, { club, text }) {
   if (!currentUser) throw fail("not_signed_in");
   const { data, error } = await sb.from("notes")
     .insert({ photo_id: photoId, club, body: text })
-    .select("id, user_id, club, body, created_at, profiles(display_name)").single();
+    .select("id, user_id, club, body, likes, created_at, profiles(display_name)").single();
   if (error) throw fail(codeFrom(error), error);
   return toNote(data);
 }
@@ -166,6 +167,11 @@ export async function deleteNote(noteId) {
   const { error, count } = await sb.from("notes").delete({ count: "exact" }).eq("id", noteId);
   if (error) throw fail(codeFrom(error), error);
   if (count === 0) throw fail("not_allowed");
+}
+export async function likeNote(noteId, count = 1) {
+  const { data, error } = await sb.rpc("like_note", { p_note_id: noteId, p_count: count });
+  if (error) throw fail(codeFrom(error), error);
+  return data;
 }
 
 /** Club names already used, for suggestions. */
