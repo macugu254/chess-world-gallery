@@ -247,6 +247,40 @@ async function loadNotes(r) {
   } catch (err) { li.textContent = msg(err); }
 }
 
+function makeLikeButton(r, n) {
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "like-btn";
+  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="like-n"></span>';
+  const num = btn.querySelector(".like-n");
+  const paint = () => {
+    const c = n.likes || 0;
+    num.textContent = c ? String(c) : "";
+    btn.classList.toggle("has-likes", c > 0);
+    btn.setAttribute("aria-label", c === 1 ? "Like this note (1 like)" : `Like this note (${c} likes)`);
+  };
+  paint();
+  let pending = 0, timer = null;
+  async function flush() {
+    const count = pending; pending = 0; timer = null;
+    if (!count) return;
+    try {
+      const total = await data.likeNote(n.id, count);
+      n.likes = total + pending;
+    } catch (err) {
+      n.likes = Math.max(0, (n.likes || 0) - count);
+      setStatus(msg(err));
+    }
+    paint();
+  }
+  btn.addEventListener("click", () => {
+    if (!user) { setStatus("Sign in with Google to like notes."); return; }
+    n.likes = (n.likes || 0) + 1; pending++; paint();
+    btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
+    clearTimeout(timer);
+    if (pending >= 20) flush(); else timer = setTimeout(flush, 600);
+  });
+  return btn;
+}
 function renderNotes(r) {
   const list = r.list || [];
   updateFlipLabel(r);
@@ -264,6 +298,7 @@ function renderNotes(r) {
     const sig = document.createElement("span"); sig.className = "sig";
     const who = document.createElement("span"); who.textContent = "— " + nameFor(n.userId, n.authorName);
     sig.appendChild(who);
+    sig.appendChild(makeLikeButton(r, n));
     if (user && (n.userId === user.id || user.isAdmin)) {
       const del = document.createElement("button");
       del.type = "button"; del.className = "link-btn quiet"; del.textContent = "Delete";
